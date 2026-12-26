@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panzehir AI · Sadece fotoğraf gönder</title>
+<meta name="description" content="Aracının fotoğrafını gönder, konseptini seç, videon 1 gün içinde gelsin. Kız Kulesi, köprü altı, kumsal, kar, drift ve daha fazlası.">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:title" content="Panzehir AI · Sadece fotoğraf gönder">
+<meta property="og:description" content="Konseptini seç, aracının videosu 1 gün içinde hazır.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://panzehirai.github.io/">
+<meta property="og:image" content="https://panzehirai.github.io/img/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@1,700;1,800;1,900&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<a class="atla" href="#konseptler">Konseptlere geç</a>
+<div class="ortam" id="ortam" aria-hidden="true"></div>
+
+<header class="ust" id="ust">
+  <a class="marka" href="#" aria-label="Panzehir AI, başa dön">
+    <svg viewBox="0 0 150 22" aria-hidden="true"><path d="M2 20c12-1 22-5 34-6C48 6 60 2 78 2c17 0 27 5 37 11 12 1 24 2 33 6"/></svg>
+    <span>PANZEHİR <em>AI</em></span>
+  </a>
+  <nav>
+    <a href="#konseptler">Konseptler</a>
+    <a href="#sorular" class="genis">Sorular</a>
+    <a class="ust-wp" data-wp="genel" href="#">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <video id="heroVideo" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  <h1><span>Sadece</span> <span class="sari">fotoğraf</span> <span>gönder</span></h1>
+  <div class="hero-alt">
+    <p>Aracını istediğin sahneye koyalım. Konseptini seç, videon <b>1 gün içinde</b> WhatsApp'ında.</p>
+    <div class="hero-btn">
+      <a class="btn" href="#konseptler">Konseptleri izle</a>
+      <span>350 TL'den başlıyor</span>
+    </div>
+  </div>
+</section>
+
+<section class="bolum donusum">
+  <div class="donusum-metin">
+    <h2>Bu fotoğraftan<br><span class="sari">bu videoya</span></h2>
+    <p>Sokakta, otoparkta ya da kapının önünde çektiğin fotoğraf yeterli. Plakan, jantın ve rengin aynı kalır, sahne değişir.</p>
+    <div class="secim" role="group" aria-label="Örnek araç seç">
+      <button type="button" data-ornek="1" aria-pressed="true">BMW E30</button>
+      <button type="button" data-ornek="2" aria-pressed="false">Opel Corsa</button>
+    </div>
+  </div>
+  <div class="kiyas" id="kiyas">
+    <video id="sonraVideo" src="v/sonra1.mp4" poster="v/sonra1.jpg" muted loop playsinline preload="none" data-oto></video>
+    <img id="sonraResim" src="v/sonra2.jpg" alt="Opel Corsa, gün batımında Boğaz köprüsü önünde" loading="lazy" hidden>
+    <img id="onceResim" class="once" src="v/once1.jpg" alt="Müşterinin gönderdiği fotoğraf" loading="lazy">
+    <span class="kiyas-et sol">Gönderilen fotoğraf</span><span class="kiyas-et sag">Bizim yaptığımız</span>
+    <i class="kiyas-cizgi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+    <input type="range" id="kiyasAyar" min="0" max="100" value="50" aria-label="Önce ve sonra arasında kaydır">
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="bas"><h2>Kampanyalı konseptler</h2><p>En çok istenen üç sahne, en uygun fiyatla.</p></div>
+  <div class="kampanya" id="kampanya"></div>
+</section>
+
+<section class="bolum" id="konseptler">
+  <div class="bas"><h2>Tüm konseptler</h2><p>Birine dokun, videosu sesli açılsın. Beğendiğinde <b>Bunu istiyorum</b> de.</p></div>
+  <div class="filtre" id="filtre" role="group" aria-label="Konseptleri süz"></div>
+  <div class="izgara" id="izgara"></div>
+  <div class="eklenti" id="eklenti"></div>
+</section>
+
+<section class="isler" aria-labelledby="islerBas">
+  <div class="bolum bas"><h2 id="islerBas">Müşterilerimizin araçları</h2><p>Vosvostan tıra, hepsi gönderilen fotoğraflardan.</p></div>
+  <div class="ray" id="ray" tabindex="0" aria-label="Müşteri araçları, yana kaydır"></div>
+</section>
+
+<section class="bolum nasil">
+  <div class="bas"><h2>Nasıl sipariş verilir</h2></div>
+  <ol>
+    <li><h3>Konseptini seç</h3><p>Videoları izle, beğendiğinde <b>Bunu istiyorum</b> de. WhatsApp'ta mesajın hazır açılır.</p></li>
+    <li><h3>Fotoğrafları gönder</h3><p>Aracın önden, yandan ve çapraz. Farlar açıksa sonuç daha iyi olur.</p></li>
+    <li><h3>Videonu al</h3><p>Ödemeden sonra en geç 24 saat içinde WhatsApp'ına gelir.</p></li>
+  </ol>
+</section>
+
+<section class="ozel">
+  <video src="v/drift.mp4" poster="v/drift.jpg" muted loop playsinline preload="none" data-oto aria-hidden="true" tabindex="-1"></video>
+  <div>
+    <h2>Aklında başka<br>bir sahne mi var?</h2>
+    <p>Beğendiğin videoyu gönder, aynısını senin aracınla yapalım.</p>
+    <a class="btn" data-wp="ozel" href="#">Videoyu WhatsApp'tan gönder</a>
+  </div>
+</section>
+
+<section class="bolum sss" id="sorular">
+  <div class="bas"><h2>Merak edilenler</h2></div>
+  <div>
+  <details open><summary>Aracımı bir yere götürmem gerekiyor mu?</summary><p>Hayır, fotoğraf yeterli. Videolar aracının fotoğraflarından yapay zeka ile üretilir ve kurguyla hazırlanır.</p></details>
+  <details><summary>Fotoğrafım güzel değilse olur mu?</summary><p>Olur. Net olması ve aracın tamamının görünmesi yeterli. Önden, yandan ve çapraz birer fotoğraf gönderirsen plaka ve jant gibi detaylar daha iyi korunur.</p></details>
+  <details><summary>Ödeme ve teslim nasıl oluyor?</summary><p>Fotoğrafları WhatsApp'tan aldıktan sonra ödeme bilgisini paylaşıyoruz. Ödemeden sonra videon en geç 24 saat içinde WhatsApp'tan gönderilir.</p></details>
+  <details><summary>Birden fazla sahne istersem?</summary><p>Karma Paket dron çekimini, istediğin konumda detaylı çekimi ve sürüşü birleştirir. Diğer paketlere 200 TL'ye 4 farklı açıdan çekim ekleyebilirsin.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="alt">
+  <p class="alt-soz">Fotoğrafını gönder,<br><span class="sari">gerisini bize bırak.</span></p>
+  <div>
+    <a class="btn" data-wp="genel" href="#">WhatsApp'tan yaz</a>
+    <a class="duz" href="https://www.instagram.com/panzehir.ai/" target="_blank" rel="noopener">Instagram: @panzehir.ai</a>
+  </div>
+</footer>
+
+<!-- izleme ekranı -->
+<div class="izle" id="izle" role="dialog" aria-modal="true" aria-label="Konsept videoları" hidden>
+  <button class="izle-kapat" id="izleKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="izle-ses" id="izleSes">Sesi aç</button>
+  <div class="izle-ok"><button id="izleYukari" aria-label="Önceki konsept"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button id="izleAsagi" aria-label="Sonraki konsept"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  <div class="izle-akis" id="izleAkis"></div>
+</div>
+
+<!-- sipariş paneli -->
+<div class="panel-arka" id="panelArka" hidden></div>
+<div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panelBaslik">
+  <button class="panel-kapat" id="panelKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="panel-ust"><img id="panelKapak" alt=""><div><h3 id="panelBaslik"></h3><b class="fiyat" id="panelFiyat"></b></div></div>
+  <ul class="panel-madde" id="panelMadde"></ul>
+  <label class="ek-sec" id="ekKutu"><input type="checkbox" id="ekSec"><span><b>4 farklı açı ekle</b><small>+200 TL</small></span></label>
+  <p class="panel-bas">Göndereceğin fotoğraflar</p>
+  <div class="acilar">
+    <figure><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#on"/></svg><figcaption>Önden</figcaption></figure>
+    <figure><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#yan"/></svg><figcaption>Yandan</figcaption></figure>
+    <figure><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#capraz"/></svg><figcaption>Çapraz</figcaption></figure>
+  </div>
+  <a class="btn" id="wpGonder" href="#" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+  <p class="panel-alt">Bu buton ücret almaz. WhatsApp'ta mesajın hazır açılır, fotoğrafları ekleyip gönderirsin.</p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="on" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 44 28 26c1-3 3-4 6-4h52c3 0 5 1 6 4l6 18"/><path d="M14 46h92v12H14z"/><path d="M33 34h54"/>
+      <circle cx="28" cy="51" r="4" fill="#ffb21a" stroke="none"/><circle cx="92" cy="51" r="4" fill="#ffb21a" stroke="none"/>
+      <path d="M48 52h24"/><path d="M20 58v6h12v-6M88 58v6h12v-6"/>
+    </g>
+    <g id="yan" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M6 48v-8c0-3 2-5 5-6l16-4 14-10c2-1 4-2 7-2h26c3 0 5 1 7 3l11 9 13 3c3 1 5 3 5 6v9"/>
+      <path d="M6 48h10M38 48h44M104 48h10"/><circle cx="27" cy="48" r="9"/><circle cx="93" cy="48" r="9"/>
+      <path d="M44 22l-6 10h52l-9-10"/><path d="M62 18v14"/>
+    </g>
+    <g id="capraz" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 46l4-12 18-6 12-10c2-2 4-2 6-2h30c3 0 5 1 7 3l10 10 9 3c3 1 4 3 4 6v8"/>
+      <path d="M8 46l26 6h40l34-6"/><path d="M8 46v8l26 4v-6"/><circle cx="18" cy="40" r="3.4" fill="#ffb21a" stroke="none"/>
+      <circle cx="46" cy="54" r="8"/><circle cx="98" cy="50" r="7"/><path d="M44 30l7-10h30l9 10z"/>
+    </g>
+  </defs>
+</svg>
+<script src="js/konseptler.js?v=1"></script>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>
