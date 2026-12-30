@@ -56,17 +56,6 @@
     ["f30", "BMW 3 Serisi"], ["megane", "Renault Megane"], ["leon", "Seat Leon"], ["austral", "Renault Austral"], ["civicfc", "Honda Civic, beyaz"]]
     .map(([id, ad]) => `<figure><video muted loop playsinline preload="none" poster="v/r_${id}.jpg" data-oto data-src="v/r_${id}.mp4" aria-hidden="true" tabindex="-1"></video><figcaption>${ad}</figcaption></figure>`).join("");
 
-  /* önce / sonra */
-  const kiyas = $("#kiyas"), ayar = $("#kiyasAyar");
-  ayar.addEventListener("input", () => kiyas.style.setProperty("--x", ayar.value + "%"));
-  document.querySelectorAll("[data-ornek]").forEach(b => b.addEventListener("click", () => {
-    const bir = b.dataset.ornek === "1";
-    document.querySelectorAll("[data-ornek]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    $("#onceResim").src = bir ? "v/once1.jpg" : "v/once2.jpg";
-    $("#sonraVideo").hidden = !bir; $("#sonraResim").hidden = bir;
-    ayar.value = 50; kiyas.style.setProperty("--x", "50%");
-  }));
-
   /* arka ışık: ekranın ortasındaki kartın rengi */
   const ortam = $("#ortam");
   const isik = r => r && ortam.style.setProperty("--c1", r);
