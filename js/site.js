@@ -81,7 +81,12 @@
       v.play().catch(() => {});
     } else v.pause();
   }), { threshold: 0.35 });
-  function otoBagla() { document.querySelectorAll("video[data-oto]:not([data-bagli])").forEach(v => { v.dataset.bagli = 1; oto.observe(v); });
+  // ekrandan iyice uzaklaşan önizleme boşaltılır: kart çok, telefonun belleği dolmasın
+  const uzak = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (!e.isIntersecting && v.dataset.src && v.getAttribute("src")) { v.removeAttribute("src"); v.load(); }
+  }), { rootMargin: "120% 0px 120% 0px" });
+  function otoBagla() { document.querySelectorAll("video[data-oto]:not([data-bagli])").forEach(v => { v.dataset.bagli = 1; oto.observe(v); uzak.observe(v); });
     document.querySelectorAll("a.kart:not([data-isik])").forEach(a => { a.dataset.isik = 1; isikGozcu.observe(a); }); }
   izgaraCiz(); otoBagla();
 
@@ -122,7 +127,12 @@
   function aktifYap(el) {
     if (aktifSlayt === el) return;
     aktifSlayt?.classList.remove("etkin"); aktifSlayt = el; el.classList.add("etkin");
-    akis.querySelectorAll("video").forEach(v => { if (!el.contains(v)) v.pause(); });
+    const yakin = [el, el.nextElementSibling, el.previousElementSibling];
+    akis.querySelectorAll("video").forEach(v => {
+      if (el.contains(v)) return;
+      v.pause();
+      if (v.getAttribute("src") && !yakin.some(y => y && y.contains(v))) { v.removeAttribute("src"); v.load(); }
+    });
     yukle(el); yukle(el.nextElementSibling); yukle(el.previousElementSibling);
     const v = $("video", el); if (!v.dataset.basladi) v.currentTime = 0; delete v.dataset.basladi; oynat(v);
     history.replaceState(null, "", "#k/" + el.dataset.id);
@@ -211,7 +221,7 @@
       `Merhaba Panzehir AI! 👋\n\n*${secili.ad}* konseptini istiyorum.\n` +
       `Fiyat: ${tl(top)} TL${ek ? " (eklenti dahil: ekstra 4 farklı açıdan çekim)" : secili.eklentiDahil ? " (4 farklı açıdan çekim dahil)" : ""}\n\n` +
       (secili.id === "manzara" ? "İstediğim manzara: \n\n" : secili.id === "film" ? "İstediğim sahne: \n\n" : "") +
-      `Aracımın fotoğraflarını bu mesajın ardından gönderiyorum:\n📸 Önden\n📸 Yandan\n📸 Çapraz açıdan\n💡 Farlar açık (varsa)` };
+      (secili.id === "edit" ? "Aracımın videolarını ve" : "Aracımın") + ` fotoğraflarını bu mesajın ardından gönderiyorum:\n📸 Önden\n📸 Yandan\n📸 Çapraz açıdan\n💡 Farlar açık (varsa)` };
   }
   function panelGuncelle() {
     const m = mesaj();
